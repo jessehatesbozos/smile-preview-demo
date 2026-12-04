@@ -24,8 +24,10 @@ Standalone, static, white-label cosmetic teeth-whitening demonstration. This che
 
 ## Deployment
 
-Pending static GitHub Pages publication of the verified `dist/` build. Keep this repository and its `docs/` output separate from all existing projects. After publish, verify the live URL, model/WASM requests, CSP telemetry block, and screenshots before calling deployment complete.
+Published as a public static GitHub Pages site: https://jessehatesbozos.github.io/smile-preview-demo/ . Repository: https://github.com/jessehatesbozos/smile-preview-demo . The Pages build for commit `3fd0e59715c25f45c50283c2ff99cb70153a63ff` completed successfully from `main:/docs` (Pages build `1429562042`). Live Playwright verification on 2026-12-04 detected the licensed still photo, applied the configured brand/accent, loaded model and WASM from the same origin, observed the local photo as a `blob:` URL, and found no external resource requests. The live browser's CSP violation log confirms MediaPipe's `https://odml.pa.googleapis.com/v1/log` attempt was blocked. The live licensing page renders the donor MIT notice and exact model digest.
+
+Retained live QA screenshots are in `artifacts/screenshots/`; the CC0 test image itself is not included in the site or repository.
 
 ## Next action
 
-Run the final build, stage only this directory's source plus generated `docs/` distribution, publish the new isolated repository, then record its URL and deployment verification here.
+Do not use the public demo for patient-facing deployment until every gate in `RELEASE_GATES.md` has been completed. The next validation step is supervised review with licensed/synthetic photos across representative lighting and mouth poses, comparing every output against its original.

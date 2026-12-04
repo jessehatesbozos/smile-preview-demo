@@ -2,6 +2,8 @@
 
 An isolated, static white-label smile-brightness demonstration for dental practice websites. Camera frames and uploaded photos are processed in the visitor's browser with the locally bundled MediaPipe model. A restrictive Content Security Policy blocks external runtime connections, including the MediaPipe telemetry endpoint. There is no app server, account, database, analytics, or image upload. The interface labels this as a cosmetic demonstration, not for clinical use.
 
+Live isolated demo: https://jessehatesbozos.github.io/smile-preview-demo/
+
 ## Run locally
 
 ```sh
