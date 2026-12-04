@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; form-action 'self'" />
+    <title>Configure a Smile Preview demo</title>
+  </head>
+  <body class="tool-page">
+    <div class="tool-shell">
+      <header class="tool-nav"><a class="tool-brand" href="./"><span aria-hidden="true">✳</span> Smile Preview</a><a href="./overview.html">Product overview</a></header>
+      <main class="tool-main">
+        <p class="eyebrow">PRACTICE DEMO BUILDER</p>
+        <h1>Make it feel like your practice.</h1>
+        <p class="tool-lede">Set a name, brand colour, optional logo and booking link. Generate a private-label preview link and an iframe snippet you can send or paste into your site.</p>
+        <div class="tool-grid">
+          <section class="tool-card" aria-labelledby="brand-settings-title">
+            <h2 id="brand-settings-title">Practice details</h2>
+            <form id="practice-form">
+              <label class="field-label" for="practice-name">Practice name</label>
+              <input id="practice-name" class="field-input" type="text" maxlength="48" required value="Harbour Dental" autocomplete="organization" />
+
+              <label class="field-label" for="practice-accent">Accent colour</label>
+              <div class="colour-row"><input id="practice-accent" type="color" value="#18796c" aria-label="Choose accent colour" /><input id="accent-hex" class="field-input hex-input" type="text" value="#18796c" pattern="#[0-9a-fA-F]{6}" aria-label="Accent colour hex value" /></div>
+
+              <label class="field-label" for="practice-logo">Practice logo <span>optional</span></label>
+              <input id="practice-logo" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <p class="field-note">A small logo is resized in this browser and embedded in the share link. Use a practice mark only; anyone with the link can view it. Never use a patient photo or confidential image here.</p>
+
+              <label class="field-label" for="booking-destination">Booking destination <span>optional</span></label>
+              <input id="booking-destination" class="field-input" type="url" placeholder="https://your-practice.example/book" autocomplete="url" />
+              <p class="field-note">Only public HTTPS booking pages are accepted. Avoid links containing access tokens or private information. It opens only if a visitor selects the appointment button.</p>
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+              <button class="tool-button primary" type="submit">Generate practice demo</button>
+            </form>
+          </section>
+
+          <section class="tool-card preview-card" aria-labelledby="preview-title">
+            <h2 id="preview-title">Brand preview</h2>
+            <div class="brand-preview">
+              <div class="brand-preview-bar"><span id="logo-placeholder" class="logo-placeholder">✳</span><img id="logo-preview" alt="Practice logo preview" hidden /><strong id="name-preview">Harbour Dental</strong><span class="preview-dot">Private</span></div>
+              <div class="brand-preview-body"><span class="preview-pill">Cosmetic demonstration</span><h3>A smile preview for your website</h3><p>Visitors can compare a local, on-device preview using the included sample image.</p><span class="preview-action">Try sample photo</span></div>
+            </div>
+            <p class="preview-note">No patient image is required to show the product. The sample photo is public-domain CC0 and loads from this site.</p>
+            <div id="generated-output" class="generated-output" hidden>
+              <h3>Your practice demo</h3>
+              <label class="field-label" for="preview-url">Shareable preview URL</label>
+              <textarea id="preview-url" class="code-output" rows="3" readonly></textarea>
+              <div class="output-actions"><button id="copy-url" class="tool-button secondary" type="button">Copy URL</button><a id="open-preview" class="tool-button secondary" target="_blank" rel="noopener noreferrer">Open preview</a></div>
+              <label class="field-label" for="embed-output">Embed instructions</label>
+              <p class="field-note">Paste this iframe where you want the preview. Camera permission is requested only after the visitor chooses “Use camera”.</p>
+              <textarea id="embed-output" class="code-output" rows="5" readonly></textarea>
+              <button id="copy-embed" class="tool-button secondary" type="button">Copy embed code</button>
+            </div>
+          </section>
+        </div>
+        <aside class="privacy-callout"><strong>Photo privacy stays in the demo</strong><span>Uploaded and camera photos are processed in the visitor’s browser. The share URL contains practice branding only, never a preview or patient photo.</span></aside>
+      </main>
+      <footer class="tool-footer"><a href="./">Open Smile Preview</a><a href="./licenses.html">Licences &amp; sample credit</a><a href="https://github.com/jessehatesbozos/smile-preview-demo/blob/main/RELEASE_GATES.md" target="_blank" rel="noreferrer">Release gates</a></footer>
+    </div>
+    <script type="module" src="./src/configure.js"></script>
+  </body>
+</html>

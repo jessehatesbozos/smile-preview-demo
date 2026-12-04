@@ -2,6 +2,7 @@ import './style.css';
 import { FaceMesh } from './face-mesh.js';
 import { drawSelectionOverlay, paintMouthMask } from './mouth-mask.js';
 import { TeethRenderer } from './teeth-shader.js';
+import { makeEmbedCode, readPracticeConfig } from './practice-config.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -204,6 +205,17 @@ async function handlePhoto(file) {
   }
 }
 
+async function loadSamplePhoto() {
+  try {
+    const response = await fetch('./samples/smile-demo.jpg');
+    if (!response.ok) throw new Error('The licensed sample image could not be loaded.');
+    const blob = await response.blob();
+    await handlePhoto(new File([blob], 'smile-preview-cc0-sample.jpg', { type: 'image/jpeg' }));
+  } catch (error) {
+    toast(error.message || 'The sample image could not be loaded.');
+  }
+}
+
 function clearPreview() {
   stopCamera(false);
   if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
@@ -239,25 +251,32 @@ function updateSplit() {
 }
 
 function configureBrand() {
-  const params = new URLSearchParams(location.search);
-  const name = params.get('brand')?.trim().slice(0, 48);
-  if (name) {
-    $('brand-name').textContent = name;
-    document.title = `${name} | Smile Preview`;
+  const config = readPracticeConfig(location.search);
+  const name = config.name || 'Smile Preview';
+  $('brand-name').textContent = name;
+  document.title = config.name ? `${name} | Smile Preview` : 'Smile Preview';
+  if (config.accent) {
+    document.documentElement.style.setProperty('--accent', config.accent);
+    document.documentElement.style.setProperty('--accent-dark', config.accent);
   }
-  const accent = params.get('accent');
-  if (accent && /^#[0-9a-fA-F]{6}$/.test(accent)) {
-    document.documentElement.style.setProperty('--accent', accent);
-    document.documentElement.style.setProperty('--accent-dark', accent);
+  if (config.logo) {
+    const logo = $('practice-logo');
+    logo.src = config.logo;
+    logo.alt = `${name} logo`;
+    logo.hidden = false;
+    $('tooth-mark').hidden = true;
+  }
+  if (config.booking) {
+    $('booking-link').href = config.booking;
+    $('booking-link').hidden = false;
   }
 }
 
 function showEmbedDialog() {
-  const embedUrl = new URL(location.href);
-  embedUrl.search = '';
-  embedUrl.searchParams.set('brand', 'Your Practice');
-  embedUrl.searchParams.set('accent', '#18796c');
-  $('embed-code').textContent = `<iframe src="${embedUrl.href}" title="Smile Preview" allow="camera" loading="lazy" style="width:100%;height:760px;border:0;border-radius:16px"></iframe>`;
+  const embedUrl = new URL('./', location.href);
+  embedUrl.search = location.search;
+  const config = readPracticeConfig(location.search);
+  $('embed-code').textContent = makeEmbedCode(embedUrl.href, config.name || 'Smile Preview');
   $('embed-dialog').showModal();
 }
 
@@ -266,6 +285,7 @@ $('camera-stage-btn').addEventListener('click', startCamera);
 $('upload-btn').addEventListener('click', () => $('photo-input').click());
 $('upload-stage-btn').addEventListener('click', () => $('photo-input').click());
 $('photo-input').addEventListener('change', (event) => handlePhoto(event.target.files?.[0]));
+document.querySelectorAll('[data-load-sample]').forEach((button) => button.addEventListener('click', loadSamplePhoto));
 $('clear-btn').addEventListener('click', clearPreview);
 $('stop-camera-btn').addEventListener('click', () => stopCamera(true));
 $('compare-range').addEventListener('input', updateSplit);
@@ -334,6 +354,7 @@ configureBrand();
 updateSplit();
 $('compare-control').hidden = true;
 $('stage-actions').hidden = true;
+if (new URLSearchParams(location.search).get('sample') === '1') void loadSamplePhoto();
 
 function setBrushMode(mode) {
   brushMode = mode;
