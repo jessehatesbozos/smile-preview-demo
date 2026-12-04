@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta name="description" content="A private, on-device smile preview for dental practice websites." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; form-action 'self'" />
+    <title>Smile Preview</title>
+    <script type="module" crossorigin src="./assets/index-BmBJs5SI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-uyFCSQcY.css">
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Smile Preview home">
+          <span class="tooth-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M9.1 4.9c-3.2 0-5.2 2.7-5.2 6.5 0 3.1 1.2 6.1 2.5 8.7 1 2.1 1.6 5.7 3.1 6.1 2.4.6 2.4-4.5 4.8-4.5s2.4 5.1 4.8 4.5c1.5-.4 2.1-4 3.1-6.1 1.3-2.6 2.5-5.6 2.5-8.7 0-3.8-2-6.5-5.2-6.5-2.5 0-3.4 1.2-5.2 1.2S11.6 4.9 9.1 4.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 10.7c1.4-.7 2.4-.4 3.2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span id="brand-name">Smile Preview</span>
+        </a>
+        <div class="topbar-right">
+          <span class="privacy-pill"><span class="privacy-dot"></span> Private on this device</span>
+          <button id="clear-btn" class="text-button" type="button" disabled>Clear preview</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="preview-column" aria-label="Smile preview">
+          <div class="preview-head">
+            <div>
+              <h1>Smile Preview</h1>
+              <p>A cosmetic teeth-whitening demonstration. Not for clinical use.</p>
+            </div>
+            <span id="status" class="status" data-state="idle"><span class="status-dot"></span><span id="status-text"> Ready</span></span>
+          </div>
+
+          <div id="stage" class="stage" data-mode="empty">
+            <canvas id="before-canvas" class="before-canvas" aria-label="Original image"></canvas>
+            <canvas id="after-canvas" class="after-canvas" aria-label="Smile preview result"></canvas>
+            <canvas id="mask-overlay" class="mask-overlay" aria-label="Enamel selection"></canvas>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M13.8 7.4c-5 0-8 4.2-8 10 0 4.7 1.8 9.3 3.9 13.2 1.5 3.2 2.4 8.7 4.8 9.3 3.7.9 3.7-6.9 7.4-6.9s3.7 7.8 7.4 6.9c2.4-.6 3.3-6.1 4.8-9.3 2.1-3.9 3.9-8.5 3.9-13.2 0-5.8-3-10-8-10-3.9 0-5.3 1.9-8.1 1.9s-4.2-1.9-8.1-1.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 19.5c2.8 2.2 5.8 3.2 9.1 3.2 3.3 0 6.1-1 9-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.7 22.2c1.6 1 3.5 1.4 5.9 1.4 2.4 0 4.2-.4 5.8-1.4v2.7c-1.4 1.6-3.4 2.5-5.8 2.5-2.5 0-4.5-.9-5.9-2.5v-2.7Z" fill="currentColor" opacity=".2"/></svg>
+              </span>
+              <h2>Your smile, your preview</h2>
+              <p>Use your camera or choose a photo. Your image stays in this browser tab.</p>
+              <div class="entry-actions">
+                <button id="camera-btn" class="button button-primary" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9H3v-9Z"/><circle cx="10" cy="11" r="2.8"/></svg>
+                  Use camera
+                </button>
+                <button id="upload-btn" class="button button-secondary" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3h12v-3"/></svg>
+                  Upload photo
+                </button>
+              </div>
+              <span class="privacy-note">Nothing is uploaded or saved. Clear this preview at any time.</span>
+            </div>
+            <div class="compare-labels" aria-hidden="true">
+              <span>Before</span><span>Preview</span>
+            </div>
+            <div id="compare-line" class="compare-line" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div id="compare-control" class="compare-control">
+            <span>Before</span>
+            <input id="compare-range" type="range" min="0" max="100" value="50" aria-label="Move before and preview divider" disabled />
+            <span>Preview</span>
+          </div>
+          <div id="stage-actions" class="stage-actions">
+            <button id="camera-stage-btn" class="button button-secondary" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9H3v-9Z"/><circle cx="10" cy="11" r="2.8"/></svg>
+              Use camera
+            </button>
+            <button id="upload-stage-btn" class="button button-secondary" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3h12v-3"/></svg>
+              Choose photo
+            </button>
+            <button id="stop-camera-btn" class="text-button" type="button" hidden>Stop camera</button>
+          </div>
+          <div id="selection-tools" class="selection-tools" hidden>
+            <div class="selection-summary"><strong>Automatic enamel selection</strong><span>Conservative estimate · review before use</span></div>
+            <button id="refine-mask-btn" class="button button-secondary" type="button">Refine selection</button>
+            <div id="brush-panel" class="brush-panel" hidden>
+              <span class="brush-help">Paint only over visible enamel. Use erase to remove any extra area.</span>
+              <div class="brush-actions">
+                <button id="brush-add-btn" class="button button-secondary is-selected" type="button" aria-pressed="true">Add area</button>
+                <button id="brush-erase-btn" class="button button-secondary" type="button" aria-pressed="false">Erase area</button>
+                <label class="brush-size-label" for="brush-size">Brush</label>
+                <input id="brush-size" type="range" min="10" max="64" value="28" aria-label="Selection brush size" />
+                <button id="finish-mask-btn" class="button button-primary" type="button">Done</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Preview settings">
+          <div class="controls-title">
+            <span class="controls-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <div><h2>Preview settings</h2><p>Adjust this cosmetic teeth-whitening effect.</p></div>
+          </div>
+
+          <label class="setting-label" for="strength-range"><span>Brightness</span><output id="strength-value" for="strength-range">40%</output></label>
+          <input id="strength-range" class="strength-range" type="range" min="0" max="100" value="40" aria-describedby="strength-help" />
+          <div class="range-ends"><span>Subtle</span><span>Brighter</span></div>
+          <p id="strength-help" class="setting-help">Move the slider to compare a gentle smile-brightness effect.</p>
+
+          <div class="divider"></div>
+
+          <div class="privacy-card">
+            <span class="shield-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.3c0 3.8-2.6 6.5-6 8.2-3.4-1.7-6-4.4-6-8.2V5l6-2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="m7.2 9.9 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Private by design</strong><p>Camera and photo processing stays in this browser. Nothing is sent to a server.</p></div>
+          </div>
+
+          <div class="disclaimer"><strong>A preview only</strong><p>Lighting, camera angle, and individual teeth affect how this looks. This tool does not assess oral health or predict treatment results.</p></div>
+          <a class="license-link" href="./licenses.html" target="_blank" rel="noreferrer">Licences &amp; credits</a>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>For a private smile preview</span>
+        <button id="embed-btn" class="footer-link" type="button">Embed options</button>
+      </footer>
+    </div>
+
+    <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+    <video id="camera-source" autoplay muted playsinline hidden></video>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="embed-dialog" class="embed-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button>
+      </form>
+      <h2>Embed Smile Preview</h2>
+      <p>Use this iframe on your practice website. Camera access is requested only after a visitor selects <em>Use camera</em>.</p>
+      <pre id="embed-code"></pre>
+      <button id="copy-embed-btn" class="button button-primary" type="button">Copy embed code</button>
+    </dialog>
+
+  </body>
+</html>

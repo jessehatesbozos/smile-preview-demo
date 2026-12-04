@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/vendor/
+public/LICENSES.md
+public/licenses/mediapipe-tasks-vision-Apache-2.0.txt
+public/licenses/mediapipe-tasks-vision-NOTICE.txt
+.playwright-cli/
